@@ -1,0 +1,34 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="favBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#542177" />
+      <stop offset="100%" stop-color="#8E1EA2" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#favBg)" />
+
+  <!-- Bottom-right gear silhouette -->
+  <path
+    d="M21 48.5L23.2 51.4L27 49.6C28.8 50.2 30.7 50.5 32.6 50.4L34.3 54H39L40.1 50.1C41.8 49.5 43.4 48.6 44.8 47.4L48.3 49.1L51.2 45.7L48.7 42.5C49.5 40.9 50.1 39.2 50.4 37.4L53.8 36.2V32.4L49.6 32.7C42.5 40.8 31.8 45.8 21 48.5Z"
+    fill="#D552A3"
+    fill-opacity="0.7"
+  />
+
+  <!-- Upper-left gear crown -->
+  <path
+    d="M11.5 33.5L15.4 31.9C15.8 30 16.5 28.2 17.5 26.6L15.2 23.1L18.6 19.6L22.2 21.8C23.9 20.7 25.8 19.9 27.8 19.5L29 15.5H33.9L35 19.6C37 20.1 38.9 20.9 40.5 22.1L43.8 20L45.6 22C38 31.5 25.6 36 12 35.6L11.5 33.5Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Sweeping Ribbon 1 -> Node 1 -->
+  <path d="M10.5 34.5C19 42 36 38 46.5 15.5" stroke="#98E8DE" stroke-width="3.6" stroke-linecap="round" />
+  <circle cx="47.5" cy="13" r="3.1" fill="#542177" stroke="#98E8DE" stroke-width="2.2" />
+
+  <!-- Sweeping Ribbon 2 -> Node 2 -->
+  <path d="M13.5 41C23.5 46.5 40.5 42 50.5 22" stroke="#98E8DE" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="51.7" cy="19.5" r="2.9" fill="#542177" stroke="#98E8DE" stroke-width="2.1" />
+
+  <!-- Sweeping Ribbon 3 -> Node 3 -->
+  <path d="M18 46.5C28.8 49.8 44.8 45.2 54.2 29.5" stroke="#D552A3" stroke-width="2.8" stroke-linecap="round" />
+  <circle cx="55.4" cy="27" r="2.7" fill="#542177" stroke="#D552A3" stroke-width="2" />
+</svg>
