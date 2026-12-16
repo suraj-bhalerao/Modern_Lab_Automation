@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { capabilities } from "@/data/capabilities";
 
@@ -23,10 +24,18 @@ const initialForm: FormState = {
 };
 
 export function ContactForm() {
+  const searchParams = useSearchParams();
   const [form, setForm] = useState<FormState>(initialForm);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [serverMessage, setServerMessage] = useState("");
+
+  useEffect(() => {
+    const preselected = searchParams.get("service");
+    if (preselected) {
+      setForm((prev) => ({ ...prev, service: preselected }));
+    }
+  }, [searchParams]);
 
   function validate(data: FormState) {
     const nextErrors: Partial<Record<keyof FormState, string>> = {};
@@ -169,9 +178,28 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-service" className="mb-1.5 block text-sm font-medium text-ink">
+        <label htmlFor="contact-service" className="mb-2 block text-sm font-medium text-ink">
           Service Interested In <span className="text-warm">*</span>
         </label>
+        <div className="mb-2.5 flex flex-wrap gap-1.5">
+          {capabilities.map((cap) => {
+            const active = form.service === cap.title;
+            return (
+              <button
+                key={cap.slug}
+                type="button"
+                onClick={() => setForm({ ...form, service: cap.title })}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                  active
+                    ? "bg-accent text-white"
+                    : "border border-line bg-canvas text-muted hover:border-accent/50 hover:text-ink"
+                }`}
+              >
+                {cap.shortTitle}
+              </button>
+            );
+          })}
+        </div>
         <select
           id="contact-service"
           value={form.service}

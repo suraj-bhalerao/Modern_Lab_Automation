@@ -9,7 +9,7 @@ export function RouteProgressBar() {
 
   useEffect(() => {
     setAnimating(true);
-    const timer = setTimeout(() => setAnimating(false), 320);
+    const timer = setTimeout(() => setAnimating(false), 420);
     return () => clearTimeout(timer);
   }, [pathname]);
 
@@ -18,10 +18,11 @@ export function RouteProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 right-0 top-0 z-[60] h-[2.5px] overflow-hidden bg-transparent"
+      className="pointer-events-none fixed left-0 right-0 top-0 z-[60] h-[3px] overflow-hidden bg-transparent"
     >
       <div
-        className="h-full w-full origin-left animate-[routeProgress_320ms_cubic-bezier(0.22,1,0.36,1)_forwards]"
+        key={pathname}
+        className="h-full w-full origin-left animate-[routeProgress_420ms_cubic-bezier(0.16,1,0.3,1)_forwards]"
         style={{
           background: "linear-gradient(90deg, #98E8DE 0%, #D552A3 60%, #8E1EA2 100%)",
         }}

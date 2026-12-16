@@ -11,6 +11,8 @@ export interface TeamMember {
     | "Project Management";
   expertise: string[];
   bio: string;
+  highlights?: string[];
+  education?: string;
   linkedinUrl?: string;
   photoUrl?: string;
   photoPlaceholder: string;
@@ -21,18 +23,24 @@ export const teamMembers: TeamMember[] = [
   {
     id: "team-01",
     name: "Suraj Bhalerao",
-    designation: "Founder & Director",
+    designation: "Founder, Director & CEO",
     department: "Leadership",
     expertise: [
-      "Python & Pytest",
-      "Java & TestNG",
-      "Playwright & Selenium",
-      "REST Assured & API Testing",
-      "GitHub Actions CI/CD",
-      "CAN/UDS & Telemetry QA",
+      "Vision & Leadership",
+      "Client Partnerships",
+      "Automation Strategy",
+      "Quality Culture",
+      "Engineering Delivery",
     ],
-    bio: "QA and Automation Engineer with 2.5+ years of experience building scalable Page Object Model test frameworks in Python (Pytest, Playwright, Robot Framework) and Java (Selenium WebDriver, TestNG, REST Assured), alongside GitHub Actions CI/CD and API/telemetry validation.",
-    photoPlaceholder: "Suraj Bhalerao photograph to be added",
+    bio: "Suraj founded Modern Lab of Automation with a simple belief: technology should give people back their time and make everyday work calmer and more dependable. As Director & CEO, he focuses on building lasting relationships with clients, nurturing an open and supportive engineering culture, and ensuring every engagement is delivered with care, integrity, and long-term value.",
+    highlights: [
+      "Putting clients' real goals first—listening carefully before recommending any solution.",
+      "Empowering teams with practical automation so people can focus on meaningful, creative work.",
+      "Committed to transparent communication, dependable delivery, and long-term partnership.",
+    ],
+    education: "B.E., Jaihind College of Engineering",
+    photoUrl: "/images/suraj-bhalerao.jpg",
+    photoPlaceholder: "Suraj Bhalerao",
     linkedinUrl: "https://linkedin.com",
     status: "published",
   },

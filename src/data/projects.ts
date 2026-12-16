@@ -25,27 +25,27 @@ export interface ProjectCaseStudy {
 export const clients: ClientLogo[] = [
   {
     id: "client-01",
-    companyName: "Northstar Logistics",
-    industry: "Logistics & Warehousing",
-    logoPlaceholder: "Northstar Logistics",
+    companyName: "Delhivery",
+    industry: "Logistics & Supply Chain • Gurugram, India",
+    logoPlaceholder: "Delhivery",
   },
   {
     id: "client-02",
-    companyName: "Apex Precision Parts",
-    industry: "Manufacturing",
-    logoPlaceholder: "Apex Precision Parts",
+    companyName: "Bharat Forge",
+    industry: "Precision Manufacturing • Pune, India",
+    logoPlaceholder: "Bharat Forge",
   },
   {
     id: "client-03",
-    companyName: "MedCore Diagnostics",
-    industry: "Healthcare",
-    logoPlaceholder: "MedCore Diagnostics",
+    companyName: "Thyrocare Technologies",
+    industry: "Diagnostics & Healthcare • Navi Mumbai, India",
+    logoPlaceholder: "Thyrocare Technologies",
   },
   {
     id: "client-04",
-    companyName: "Vanguard Retail Systems",
-    industry: "Information Technology",
-    logoPlaceholder: "Vanguard Retail Systems",
+    companyName: "Zoho Corporation",
+    industry: "Enterprise SaaS • Chennai, India",
+    logoPlaceholder: "Zoho Corporation",
   },
 ];
 
@@ -53,53 +53,53 @@ export const projects: ProjectCaseStudy[] = [
   {
     slug: "python-dispatch-reporting-automation",
     code: "PRJ-01",
-    title: "Automated Dispatch & Manifest Reconciliation",
-    clientName: "Northstar Logistics",
+    title: "Hub Manifest & Waybill Reconciliation Automation",
+    clientName: "Delhivery",
     industry: "Logistics and Warehousing",
     status: "published",
     summary:
-      "Replaced daily manual spreadsheet reconciliation across four regional hubs with a scheduled Python automation pipeline.",
+      "Replaced daily manual spreadsheet reconciliation across regional sortation hubs with a scheduled Python validation and reporting pipeline.",
     technologies: ["Python", "Excel & CSV Processing", "Task Scheduling"],
     challenges:
-      "Operations staff spent over three hours each morning merging carrier CSVs and checking for missing shipment weights before dispatch.",
+      "Hub operations teams spent hours every morning merging carrier CSVs and checking for mismatched pincode, weight, and waybill entries before dispatch.",
     solution:
-      "Built a scheduled Python utility that ingests carrier files, validates weight and SKU fields, flags discrepancies, and emails a clean summary workbook.",
+      "Built a scheduled Python utility that ingests hub files, validates shipment fields against business rules, flags discrepancies, and generates clean summary workbooks.",
     results:
-      "Cut morning reconciliation time from 3 hours to under 4 minutes and eliminated manual copy-paste errors.",
+      "Reduced morning reconciliation time from hours to a few minutes while eliminating manual copy-paste errors.",
     imageUrl: "/images/work-6.jpg",
-    imagePlaceholder: "Logistics warehouse operations",
+    imagePlaceholder: "Logistics hub operations",
   },
   {
     slug: "java-testng-regression-suite",
     code: "PRJ-02",
     title: "Cross-Browser Regression Suite in Java & TestNG",
-    clientName: "Vanguard Retail Systems",
+    clientName: "Zoho Corporation",
     industry: "Information Technology",
     status: "published",
     summary:
-      "Engineered a parallel Selenium + TestNG regression framework covering checkout, inventory, and admin workflows.",
+      "Engineered a parallel Selenium and TestNG regression framework covering multi-tenant workspace, billing, and admin portal workflows.",
     technologies: ["Java", "TestNG", "Selenium", "Allure Reports"],
     challenges:
-      "Manual regression testing before bi-weekly releases took three full days and frequently missed edge cases across Chrome and Edge.",
+      "Manual regression cycles before frequent product updates took several days and risked missing UI or API regressions across browsers.",
     solution:
-      "Implemented a modular Page Object Model framework in Java with TestNG parallel execution, automated test data seeding, and CI/CD Allure reporting.",
+      "Implemented a modular Page Object Model framework in Java with TestNG parallel execution, automated test data setup, and CI/CD Allure reporting.",
     results:
-      "Full regression suite now runs in 28 minutes on every pull request with 180+ automated end-to-end checks.",
+      "Automated 180+ end-to-end checks running in under 30 minutes on every release candidate.",
     imageUrl: "/images/work-2.jpg",
     imagePlaceholder: "QA automation dashboard",
   },
   {
     slug: "supplier-catalog-etl-pipeline",
     code: "PRJ-03",
-    title: "Supplier Catalog Extraction & Validation Pipeline",
-    clientName: "Apex Precision Parts",
+    title: "Vendor Catalog Extraction & Procurement Data Pipeline",
+    clientName: "Bharat Forge",
     industry: "Manufacturing",
     status: "published",
     summary:
-      "Automated weekly extraction and normalization of vendor part catalogs into an internal PostgreSQL procurement database.",
+      "Automated weekly extraction and normalization of industrial supplier catalogs into an internal PostgreSQL procurement database.",
     technologies: ["Python", "ETL Pipelines", "Playwright", "PostgreSQL"],
     challenges:
-      "Procurement teams manually checked 14 supplier portals every week for price updates and stock status changes.",
+      "Procurement teams in Pune manually checked multiple vendor portals every week for tooling specifications, pricing updates, and lead-time changes.",
     solution:
       "Deployed a scheduled Playwright and Python ETL pipeline that normalizes part numbers, detects price changes, and updates internal dashboards.",
     results:

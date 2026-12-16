@@ -41,11 +41,11 @@ body {
 
 /* Smooth, GPU-composited page transition */
 @keyframes pageFadeIn {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
-  to {
+  100% {
     opacity: 1;
     transform: translateY(0);
   }
@@ -53,11 +53,11 @@ body {
 
 @keyframes routeProgress {
   0% {
-    transform: scaleX(0.15);
+    transform: scaleX(0.08);
     opacity: 1;
   }
-  70% {
-    transform: scaleX(0.88);
+  65% {
+    transform: scaleX(0.85);
     opacity: 1;
   }
   100% {
@@ -67,7 +67,7 @@ body {
 }
 
 .page-enter {
-  animation: pageFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageFadeIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: opacity, transform;
 }
 

@@ -26,7 +26,7 @@ export function HeroSection() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-6 lg:col-span-7">
+          <div className="space-y-6 lg:col-span-6">
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
               {companyInfo.name}
             </h1>
@@ -58,29 +58,39 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-2.5 shadow-2xl backdrop-blur-xs">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+          <div className="lg:col-span-6">
+            <div className="relative mx-auto max-w-xl">
+              {/* Soft offset accent frame behind the photo */}
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-3 -right-3 h-full w-full rounded-2xl border border-[#98E8DE]/35 bg-[#98E8DE]/10"
+              />
+
+              {/* Main clean photo frame */}
+              <div className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-white/20 shadow-2xl">
                 <Image
                   src="/images/office-3.jpg"
                   alt="Engineers collaborating in the Modern Lab of Automation workspace"
                   fill
                   priority
                   className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-2 px-1 pb-1">
-                {companyInfo.about.disciplines.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-lg bg-[#1F142B]/55 px-3 py-2"
-                  >
-                    <p className="text-xs font-semibold text-[#98E8DE]">
-                      {item.title}
-                    </p>
-                  </div>
-                ))}
+                {/* Subtle bottom gradient for clean caption legibility */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#1F142B]/80 via-[#1F142B]/15 to-transparent"
+                />
+
+                {/* Minimal floating caption bar */}
+                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#1F142B]/65 px-4 py-2.5 backdrop-blur-md">
+                  <span className="text-xs font-medium text-white sm:text-sm">
+                    Automation • Web Testing • Data Pipelines
+                  </span>
+                  <span className="rounded-full bg-[#98E8DE]/20 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#98E8DE]">
+                    Baner, Pune
+                  </span>
+                </div>
               </div>
             </div>
           </div>

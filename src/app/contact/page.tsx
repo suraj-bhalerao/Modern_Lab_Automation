@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Mail, Phone, MapPin, Clock, Linkedin, Github, Youtube } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -32,7 +33,9 @@ export default function ContactPage() {
               <p className="mb-6 text-sm text-muted">
                 Fields marked with <span className="text-warm">*</span> are required.
               </p>
-              <ContactForm />
+              <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-surface-alt" />}>
+                <ContactForm />
+              </Suspense>
             </div>
 
             {/* Official Contact Details */}

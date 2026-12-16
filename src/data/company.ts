@@ -80,10 +80,11 @@ export const companyInfo = {
   contact: {
     email: "bhaleraosurajsa@gmail.com",
     phone: "+91-9730922327",
-    addressLine1: "India",
-    addressLine2: "",
+    addressLine1: "Baner, Pune",
+    addressLine2: "Maharashtra, India",
     hours: "Mon – Fri, 9:00 AM – 6:00 PM IST",
-    mapEmbedUrl: "",
+    mapEmbedUrl:
+      "https://maps.google.com/maps?q=Baner,Pune,Maharashtra,India&t=&z=14&ie=UTF8&iwloc=&output=embed",
     socials: {
       linkedin: "https://linkedin.com",
       github: "https://github.com",
