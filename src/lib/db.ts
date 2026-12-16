@@ -36,14 +36,19 @@ const CREATE_TABLE_SQL = `
   )
 `;
 
+const tursoUrl =
+  process.env.TURSO_DATABASE_URL || process.env.LIBSQL_URL || "";
+const tursoToken =
+  process.env.TURSO_AUTH_TOKEN || process.env.LIBSQL_AUTH_TOKEN || undefined;
+
 let tursoClient: Client | null = null;
 let tursoReady = false;
 
 async function getTursoClient(): Promise<Client> {
   if (!tursoClient) {
     tursoClient = createClient({
-      url: process.env.TURSO_DATABASE_URL!,
-      authToken: process.env.TURSO_AUTH_TOKEN,
+      url: tursoUrl,
+      authToken: tursoToken,
     });
   }
   if (!tursoReady) {
@@ -92,7 +97,7 @@ export async function insertEnquiry(input: NewEnquiryInput): Promise<number> {
     input.description.trim(),
   ];
 
-  if (process.env.TURSO_DATABASE_URL) {
+  if (tursoUrl) {
     const client = await getTursoClient();
     const res = await client.execute({
       sql: `INSERT INTO enquiries (name, company, email, phone, service, description)
@@ -112,7 +117,7 @@ export async function insertEnquiry(input: NewEnquiryInput): Promise<number> {
 }
 
 export async function listEnquiries(): Promise<EnquiryRecord[]> {
-  if (process.env.TURSO_DATABASE_URL) {
+  if (tursoUrl) {
     const client = await getTursoClient();
     const res = await client.execute(
       `SELECT id, name, company, email, phone, service, description, created_at
