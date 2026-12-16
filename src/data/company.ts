@@ -78,11 +78,11 @@ export const companyInfo = {
     ] satisfies WorkPrinciple[],
   },
   contact: {
-    email: "contact@modernlabautomation.com",
-    phone: "+1 (555) 234-8910",
-    addressLine1: "420 Innovation Parkway, Suite 310",
-    addressLine2: "Austin, TX 78701",
-    hours: "Mon – Fri, 9:00 AM – 6:00 PM CST",
+    email: "bhaleraosurajsa@gmail.com",
+    phone: "+91-9730922327",
+    addressLine1: "India",
+    addressLine2: "",
+    hours: "Mon – Fri, 9:00 AM – 6:00 PM IST",
     mapEmbedUrl: "",
     socials: {
       linkedin: "https://linkedin.com",

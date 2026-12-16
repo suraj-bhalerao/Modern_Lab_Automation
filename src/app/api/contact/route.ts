@@ -3,9 +3,10 @@ import { insertEnquiry, listEnquiries } from "@/lib/db";
 
 export async function GET() {
   try {
-    const enquiries = listEnquiries();
+    const enquiries = await listEnquiries();
     return NextResponse.json({ enquiries }, { status: 200 });
-  } catch {
+  } catch (err) {
+    console.error("[GET /api/contact] Error:", err);
     return NextResponse.json(
       { error: "Unable to load enquiries." },
       { status: 500 }
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const id = insertEnquiry({
+    const id = await insertEnquiry({
       name: String(name),
       company: String(company),
       email: String(email),
@@ -50,7 +51,8 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     );
-  } catch {
+  } catch (err) {
+    console.error("[POST /api/contact] Error:", err);
     return NextResponse.json(
       { error: "Unable to save inquiry. Please try again." },
       { status: 500 }

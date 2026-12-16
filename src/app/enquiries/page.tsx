@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description: "Submitted project enquiries stored in SQLite.",
 };
 
-export default function EnquiriesPage() {
-  const enquiries = listEnquiries();
+export default async function EnquiriesPage() {
+  const enquiries = await listEnquiries();
 
   return (
     <div>

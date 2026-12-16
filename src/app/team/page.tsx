@@ -21,7 +21,13 @@ export default function TeamPage() {
 
       <section className="bg-canvas py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={
+              teamMembers.length === 1
+                ? "mx-auto max-w-md"
+                : "grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+            }
+          >
             {teamMembers.map((member) => (
               <article
                 key={member.id}

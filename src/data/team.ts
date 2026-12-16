@@ -20,16 +20,23 @@ export interface TeamMember {
 export const teamMembers: TeamMember[] = [
   {
     id: "team-01",
-    name: "Arjun Mehta",
+    name: "Suraj Bhalerao",
     designation: "Founder & Director",
     department: "Leadership",
-    expertise: ["Automation Strategy", "QA Architecture", "Engineering Delivery"],
-    bio: "Leads technical architecture and client engagements, focusing on practical automation systems that teams can run and maintain reliably.",
-    photoUrl: "/images/team-1.jpg",
-    photoPlaceholder: "Founder portrait",
+    expertise: [
+      "Python & Pytest",
+      "Java & TestNG",
+      "Playwright & Selenium",
+      "REST Assured & API Testing",
+      "GitHub Actions CI/CD",
+      "CAN/UDS & Telemetry QA",
+    ],
+    bio: "QA and Automation Engineer with 2.5+ years of experience building scalable Page Object Model test frameworks in Python (Pytest, Playwright, Robot Framework) and Java (Selenium WebDriver, TestNG, REST Assured), alongside GitHub Actions CI/CD and API/telemetry validation.",
+    photoPlaceholder: "Suraj Bhalerao photograph to be added",
     linkedinUrl: "https://linkedin.com",
     status: "published",
   },
+  /*
   {
     id: "team-02",
     name: "Elena Rostova",
@@ -90,4 +97,5 @@ export const teamMembers: TeamMember[] = [
     linkedinUrl: "https://linkedin.com",
     status: "published",
   },
+  */
 ];
