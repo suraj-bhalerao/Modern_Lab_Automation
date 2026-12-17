@@ -27,8 +27,8 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
         scrolled
-          ? "border-line bg-surface/95 shadow-xs backdrop-blur-sm"
-          : "border-line/70 bg-surface"
+          ? "border-line bg-[#09090B]/95 shadow-sm backdrop-blur-md"
+          : "border-line/80 bg-[#09090B]"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -38,7 +38,7 @@ export function Navbar() {
           className="group flex min-h-[44px] items-center focus-visible:outline-none"
           aria-label={companyInfo.name}
         >
-          <BrandLogo variant="light" showText size={38} />
+          <BrandLogo variant="dark" showText size={38} />
         </Link>
 
         {/* Desktop Nav */}
@@ -96,7 +96,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="overflow-hidden border-t border-line bg-surface lg:hidden"
+            className="overflow-hidden border-t border-line bg-[#09090B] lg:hidden"
           >
             <div className="px-4 pb-6 pt-3">
               <nav className="flex flex-col space-y-1" aria-label="Mobile navigation">

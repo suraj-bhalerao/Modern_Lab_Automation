@@ -72,7 +72,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl space-y-2.5">
-              <span className="inline-block rounded-full bg-white px-3 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-accent shadow-2xs">
+              <span className="inline-block rounded-full bg-accent-soft px-3 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-mint">
                 Our Capabilities
               </span>
               <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">

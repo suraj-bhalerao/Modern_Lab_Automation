@@ -6,10 +6,10 @@ import { companyInfo } from "@/data/company";
 export function HeroSection() {
   return (
     <section
-      className="relative overflow-hidden py-16 text-white sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-b border-line py-16 text-white sm:py-24 lg:py-28"
       style={{
         background:
-          "linear-gradient(135deg, #3B1356 0%, #542177 52%, #8E1EA2 100%)",
+          "linear-gradient(135deg, #09090B 0%, #160D21 55%, #3D1459 100%)",
       }}
     >
       {/* Subtle decorative glow */}

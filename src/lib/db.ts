@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
 import { createClient, type Client } from "@libsql/client";
 
 export interface EnquiryRecord {
@@ -36,20 +35,27 @@ const CREATE_TABLE_SQL = `
   )
 `;
 
-const tursoUrl =
-  process.env.TURSO_DATABASE_URL || process.env.LIBSQL_URL || "";
-const tursoToken =
-  process.env.TURSO_AUTH_TOKEN || process.env.LIBSQL_AUTH_TOKEN || undefined;
+function getTursoConfig() {
+  const url =
+    process.env.TURSO_DATABASE_URL ||
+    process.env.LIBSQL_URL ||
+    process.env.STORAGE_TURSO_DATABASE_URL ||
+    "";
+  const authToken =
+    process.env.TURSO_AUTH_TOKEN ||
+    process.env.LIBSQL_AUTH_TOKEN ||
+    process.env.STORAGE_TURSO_AUTH_TOKEN ||
+    undefined;
+  return { url, authToken };
+}
 
 let tursoClient: Client | null = null;
 let tursoReady = false;
 
 async function getTursoClient(): Promise<Client> {
+  const { url, authToken } = getTursoConfig();
   if (!tursoClient) {
-    tursoClient = createClient({
-      url: tursoUrl,
-      authToken: tursoToken,
-    });
+    tursoClient = createClient({ url, authToken });
   }
   if (!tursoReady) {
     await tursoClient.execute(CREATE_TABLE_SQL);
@@ -58,11 +64,13 @@ async function getTursoClient(): Promise<Client> {
   return tursoClient;
 }
 
-let localDb: DatabaseSync | null = null;
+// Dynamic import for node:sqlite so Vercel Node.js 18/20/22 never fails at module load
+let localDb: import("node:sqlite").DatabaseSync | null = null;
 
-function getLocalDb(): DatabaseSync {
+async function getLocalDb() {
   if (localDb) return localDb;
 
+  const { DatabaseSync } = await import("node:sqlite");
   const isVercel = process.env.VERCEL === "1";
   const configuredPath = process.env.SQLITE_DB_PATH || "data/enquiries.db";
   const dbPath = isVercel
@@ -97,7 +105,8 @@ export async function insertEnquiry(input: NewEnquiryInput): Promise<number> {
     input.description.trim(),
   ];
 
-  if (tursoUrl) {
+  const { url } = getTursoConfig();
+  if (url) {
     const client = await getTursoClient();
     const res = await client.execute({
       sql: `INSERT INTO enquiries (name, company, email, phone, service, description)
@@ -107,7 +116,7 @@ export async function insertEnquiry(input: NewEnquiryInput): Promise<number> {
     return Number(res.lastInsertRowid);
   }
 
-  const db = getLocalDb();
+  const db = await getLocalDb();
   const stmt = db.prepare(`
     INSERT INTO enquiries (name, company, email, phone, service, description)
     VALUES (?, ?, ?, ?, ?, ?)
@@ -117,7 +126,8 @@ export async function insertEnquiry(input: NewEnquiryInput): Promise<number> {
 }
 
 export async function listEnquiries(): Promise<EnquiryRecord[]> {
-  if (tursoUrl) {
+  const { url } = getTursoConfig();
+  if (url) {
     const client = await getTursoClient();
     const res = await client.execute(
       `SELECT id, name, company, email, phone, service, description, created_at
@@ -127,7 +137,7 @@ export async function listEnquiries(): Promise<EnquiryRecord[]> {
     return res.rows as unknown as EnquiryRecord[];
   }
 
-  const db = getLocalDb();
+  const db = await getLocalDb();
   const stmt = db.prepare(`
     SELECT id, name, company, email, phone, service, description, created_at
     FROM enquiries
