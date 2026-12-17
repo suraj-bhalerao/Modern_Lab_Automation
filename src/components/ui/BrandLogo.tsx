@@ -101,14 +101,14 @@ export function BrandLogo({
         <span className="flex flex-col leading-none">
           <span
             className={`text-sm font-bold tracking-wide sm:text-base ${
-              isDark ? "text-white" : "text-[#542177]"
+              isDark ? "text-ink" : "text-[#542177]"
             }`}
           >
             MODERN LAB
           </span>
           <span
             className={`mt-0.5 text-[10px] font-semibold tracking-[0.18em] ${
-              isDark ? "text-[#98E8DE]" : "text-[#D552A3]"
+              isDark ? "text-mint" : "text-[#D552A3]"
             }`}
           >
             OF AUTOMATION

@@ -1,23 +1,58 @@
 @import "tailwindcss";
 
+:root {
+  --bg-canvas: #09090b;
+  --bg-surface: #121017;
+  --bg-surface-alt: #181420;
+  --border-line: #2a2336;
+  --text-ink: #f8fafc;
+  --text-muted: #a1a1aa;
+  --brand-accent: #8e1ea2;
+  --brand-accent-hover: #a838bd;
+  --brand-accent-soft: #261436;
+  --brand-orchid: #d552a3;
+  --brand-mint: #98e8de;
+  --brand-mint-soft: #112927;
+  --brand-warm: #d552a3;
+  --brand-warm-soft: #2a1424;
+  --nav-bg: rgba(9, 9, 11, 0.94);
+}
+
+html[data-theme="light"] {
+  --bg-canvas: #faf9fc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f3eff7;
+  --border-line: #e2d9eb;
+  --text-ink: #1f142b;
+  --text-muted: #5b4b6b;
+  --brand-accent: #542177;
+  --brand-accent-hover: #8e1ea2;
+  --brand-accent-soft: #f2e8f8;
+  --brand-orchid: #d552a3;
+  --brand-mint: #235a73;
+  --brand-mint-soft: #e8faf7;
+  --brand-warm: #d552a3;
+  --brand-warm-soft: #fdf2f8;
+  --nav-bg: rgba(255, 255, 255, 0.94);
+}
+
 @theme inline {
-  /* Black / Obsidian Theme + ColorHunt Palette (#542177, #8E1EA2, #D552A3, #98E8DE) */
-  --color-canvas: #09090b;
-  --color-surface: #121017;
-  --color-surface-alt: #181420;
-  --color-line: #2a2336;
-  --color-ink: #f8fafc;
-  --color-muted: #a1a1aa;
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-line: var(--border-line);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
 
-  --color-accent: #8e1ea2;
-  --color-accent-hover: #a838bd;
-  --color-accent-soft: #261436;
-  --color-orchid: #d552a3;
-  --color-mint: #98e8de;
-  --color-mint-soft: #112927;
+  --color-accent: var(--brand-accent);
+  --color-accent-hover: var(--brand-accent-hover);
+  --color-accent-soft: var(--brand-accent-soft);
+  --color-orchid: var(--brand-orchid);
+  --color-mint: var(--brand-mint);
+  --color-mint-soft: var(--brand-mint-soft);
 
-  --color-warm: #d552a3;
-  --color-warm-soft: #2a1424;
+  --color-warm: var(--brand-warm);
+  --color-warm-soft: var(--brand-warm-soft);
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -25,16 +60,17 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #09090b;
-  color: #f8fafc;
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #09090b;
-  color: #f8fafc;
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 /* Smooth, GPU-composited page transition */
@@ -71,7 +107,7 @@ body {
 
 /* Focus ring for accessibility */
 :focus-visible {
-  outline: 2px solid #98e8de;
+  outline: 2px solid var(--brand-mint);
   outline-offset: 2px;
 }
 

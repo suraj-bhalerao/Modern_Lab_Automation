@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { navigationItems, companyInfo } from "@/data/company";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -27,8 +28,8 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
         scrolled
-          ? "border-line bg-[#09090B]/95 shadow-sm backdrop-blur-md"
-          : "border-line/80 bg-[#09090B]"
+          ? "border-line bg-canvas/95 shadow-sm backdrop-blur-md"
+          : "border-line/80 bg-canvas"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -64,8 +65,10 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Desktop CTA & Mobile Toggle */}
+        {/* Desktop CTA, Theme Toggle & Mobile Toggle */}
         <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+
           <Link
             href="/contact"
             className="hidden min-h-[40px] items-center gap-1.5 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover sm:inline-flex"
@@ -96,7 +99,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="overflow-hidden border-t border-line bg-[#09090B] lg:hidden"
+            className="overflow-hidden border-t border-line bg-canvas lg:hidden"
           >
             <div className="px-4 pb-6 pt-3">
               <nav className="flex flex-col space-y-1" aria-label="Mobile navigation">
